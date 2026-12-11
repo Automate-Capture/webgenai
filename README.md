@@ -1,148 +1,119 @@
+# WebGenAI
+
+WebGenAI trains a small convolutional network to label 128 x 128 pixel patches of a page mockup as header, nav, card or footer, and rebuilds the page's layout regions from those labels.
+
+**Status.** An experimental implementation, run from a source checkout. It does not generate web components or HTML. Its output is a dictionary of four rectangles. It is trained only on synthetic images whose labels come from a brightness heuristic, and no trained model or result file is in the repository.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
+[Documentation](https://automate-capture.github.io/webgenai/)
+
 <p align="center">
-  <img src="assets/hero.jpg" alt="WebGenAI" width="900">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/patches-dark.svg">
+    <img src="docs/assets/figures/patches-light.svg" alt="A synthetic 400 by 300 mockup is labelled by a brightness heuristic, cut into twelve 128 pixel patches, and a small convolutional classifier is trained to name each patch nav, card or footer. For image one, the training label and the classifier's output are the same grid, and all fifty generated images give that same grid, so the classifier reproduces a fixed pattern rather than detecting layout." width="820">
+  </picture>
 </p>
 
-<h1 align="center">WebGenAI</h1>
+The question the code asks is whether a learned detector can replace the fixed brightness rules in [design2web](https://github.com/Automate-Capture/design2web) for finding the header, sidebar, content area and footer of a mockup. `DatasetGenerator` draws a 400 x 300 image with a header band, a sidebar band, a footer band and a content area at random brightness, then labels it with `detect_layout_regions`. That function is a copy of design2web's detector, in `sources/38c98b3d/layout_detector.py`, and its output is the "ground truth". `ModelTrainer` cuts each image into 128 x 128 patches (12 per image, zero-padded at the edges), gives each patch the class of the region that covers most of it, and trains `ComponentClassifier` (two convolution layers and two linear layers, 4 outputs) with Adam and cross-entropy. `ComponentClassifierInference.predict_image_layout` classifies every patch and returns, for each class, the bounding box of its patches. The result has design2web's region format, so a box edge always falls on a multiple of 128 pixels.
 
-<p align="center">
-  <strong>Generates optimized web components using neural networks.</strong>
-</p>
+**What a result means.** The generator makes the same layout every time, in fixed proportions, so all 50 images from `DatasetGenerator(seed=42)` give the same 12 labels (`nav, card, card, card / nav, card, card, card / footer x4`). This comes from running the generator. The `header` class never occurs, because the 45 px header band covers less of its patch than the content under it. A classifier that learns this grid will score close to 100% on the validation split, which is a random 20% of patches, whatever it has learned about layouts: in one CPU run (50 images, 10 epochs) validation accuracy reached 1.0 at epoch 6. That run is not recorded in the repository, and the number is not evidence that the model finds layout in a real mockup. `ane_design_model.benchmark` compares the model with the heuristic that produced its labels and reports the heuristic's accuracy as 1.0, and its "ANE" latency is an estimate that assumes a 3.5x speed-up on the CPU time, not a measurement. No real mockup was tested.
 
-<p align="center">
-  <a href="https://github.com/Automate-Capture/webgenai"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT"></a>
-  <a href="https://github.com/Automate-Capture/webgenai"><img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
-  <a href="https://github.com/Automate-Capture/webgenai"><img src="https://img.shields.io/badge/Tests-8%20files-green.svg" alt="8 test files"></a>
-</p>
+**"ANE".** The package is named for the Apple Neural Engine. `inference.py` calls `ane_forward_pass` from the separate [ane-trainer](https://github.com/Automate-Capture/ane-trainer) package if it is installed on Apple Silicon, and otherwise uses PyTorch on the CPU. That repository says nothing in it runs on the Neural Engine yet. This path is untested.
 
----
+**Part of a small set.** Its region format and its labels come from [design2web](https://github.com/Automate-Capture/design2web). [design-genai](https://github.com/Automate-Capture/design-genai) and [design-loop-ai](https://github.com/Automate-Capture/design-loop-ai) also use that region format, but nothing here calls them and they do not call this repository.
 
-WebGenAI is a proof-of-concept framework designed to bridge the gap between high-level design concepts and functional, optimized web components through the application of neural networks. It aims to automate the complex process of translating visual or structural inputs into production-ready code artifacts.
+## Install
 
-This project explores the feasibility of using advanced machine learning models to accelerate front-end development workflows, providing a foundation for future, more robust design-to-code solutions.
-
----
-
-## Quick Start
+The repository is not on PyPI. Clone it and install NumPy, PyTorch and Pillow:
 
 ```bash
-# Install from source
 git clone https://github.com/Automate-Capture/webgenai.git
 cd webgenai
-pip install .
-
-# Or install with dev dependencies
-pip install ".[dev]"
+pip install numpy torch pillow
 ```
 
-### Generate a synthetic dataset and train a model
+The repository is `webgenai`; the Python package is `ane_design_model`. Run Python from the checkout, Python 3.10 or later. Installing the checkout with pip is untested, and `pyproject.toml` lists NumPy and PyTorch but not Pillow, which `dataset_generator` imports.
+
+## Try it
+
+This generates 50 synthetic images and trains for 10 epochs. The model is small enough for a CPU; the one run described below used a CPU with two threads.
 
 ```python
 from ane_design_model.dataset_generator import DatasetGenerator
 from ane_design_model.model_trainer import ModelTrainer
 
-# 1. Generate synthetic design mockups with ground-truth labels
 generator = DatasetGenerator(seed=42)
-labels = generator.generate_dataset(count=50, output_dir="./dataset")
+labels = generator.generate_dataset(count=50, output_dir="./dataset")   # images/ and labels.json
 
-# 2. Train the CNN+MLP classifier on the generated dataset
 trainer = ModelTrainer(batch_size=16, epochs=10, learning_rate=0.001)
 metrics = trainer.train(dataset_dir="./dataset", output_path="./model.pt")
-print(f"Val accuracy: {metrics['val_accuracy']:.2%}")
+print(metrics)   # {'train_loss': ..., 'val_accuracy': ..., 'epochs_trained': 10}
 ```
 
-### Run inference on a design image
+Then run the trained model on an image:
 
 ```python
 import numpy as np
+from PIL import Image
+
 from ane_design_model.inference import ComponentClassifierInference
 
-# Load a trained model checkpoint
 engine = ComponentClassifierInference(model_path="./model.pt")
 
-# Classify a full design image into layout regions
-image = np.random.randint(0, 255, (600, 800, 3), dtype=np.uint8)  # or load a real PNG
-layout = engine.predict_image_layout(image)
-# Returns: {"header": {"x":..., "y":..., "width":..., "height":...}, "sidebar": ..., "content": ..., "footer": ...}
+image = np.array(Image.open("./dataset/images/img_001.png"))       # (300, 400, 3) uint8
+print(engine.predict_image_layout(image))
+# {'header': None,
+#  'sidebar': {'x': 0, 'y': 0, 'width': 128, 'height': 256},
+#  'content': {'x': 128, 'y': 0, 'width': 272, 'height': 256},
+#  'footer': {'x': 0, 'y': 256, 'width': 400, 'height': 44}}
 
-# Classify a single 128x128 patch
 patch = np.random.randint(0, 255, (128, 128, 3), dtype=np.uint8)
-class_id = engine.predict_patch_class(patch)  # 0=header, 1=nav, 2=card, 3=footer
+print(engine.predict_patch_class(patch))                            # 0 header, 1 nav, 2 card, 3 footer
 ```
 
-### CLI tools
+The printed regions are from that run. Every edge is a multiple of 128 pixels, the sidebar and content boxes stop at y = 256 although the sidebar band in the image runs the full height, and there is no header, all of which follows from the label grid above. Another run may differ in detail.
+
+The dataset can also be generated from the command line, and the model compared with the heuristic:
 
 ```bash
-# Generate a synthetic dataset
 python -m ane_design_model.dataset_generator --count 50 --output ./dataset --seed 42
+python -m ane_design_model.benchmark --model ./model.pt --dataset ./dataset --output ./benchmark_results.json
 ```
 
-> **Note:** The `benchmark` and `ml_layout_detector` modules depend on an external
-> `layout_detector` heuristic module bundled under `sources/`. These are functional
-> but intended as internal comparison tools rather than public API.
+The benchmark command is untested.
 
-## Architecture
+## Reference
 
-The package is a patch-based CNN+MLP classifier that divides design mockup images into 128x128 pixel patches and classifies each patch as one of four layout regions: **header**, **nav** (sidebar), **card** (content), or **footer**. Region boundaries are reconstructed by computing bounding boxes over the classified patch grid.
+### API
 
-The pipeline flows from **Dataset Generation** (synthetic mockups with brightness-based ground truth) to **Model Training** (supervised CNN+MLP on patch labels) to **Inference** (patch classification and layout reconstruction).
+| Name | What it is |
+|---|---|
+| `ane_design_model.model.ComponentClassifier` | `nn.Module`. Input `(batch, 3, 128, 128)` float32 in [0, 1]; output `(batch, 4)` logits for header, nav, card, footer |
+| `ane_design_model.model.create_model()` | Returns a new `ComponentClassifier` |
+| `ane_design_model.dataset_generator.DatasetGenerator(seed=42)` | `generate_synthetic_image(index)` returns a `(300, 400, 3)` uint8 array; `generate_dataset(count, output_dir)` writes `images/img_NNN.png` and `labels.json` and returns the labels |
+| `ane_design_model.model_trainer.ModelTrainer(batch_size=16, epochs=10, learning_rate=0.001, device=None)` | `train(dataset_dir, output_path, verbose=True)` saves the weights and returns `train_loss`, `val_accuracy`, `epochs_trained` |
+| `ane_design_model.inference.ComponentClassifierInference(model_path, device=None)` | `predict_patch_class(patch)`, `predict_batch(patches)`, `predict_image_layout(image)` |
+| `ane_design_model.ml_layout_detector.ml_detect_layout_regions(image, model_path="./model.pt")` | Same signature and result as design2web's `detect_layout_regions`, using the model |
+| `ane_design_model.benchmark` | `benchmark_accuracy`, `benchmark_latency`; CLI flags `--model`, `--dataset`, `--output` |
+| `ane_design_model.COMPONENT_CLASSES`, `get_component_class(name)`, `get_region_name(id)` | `{"header": 0, "nav": 1, "card": 2, "footer": 3}` and lookups (`"sidebar"` and `"content"` are accepted as names) |
 
-```mermaid
-graph TD
-    A[DatasetGenerator] -->|synthetic images + labels.json| B(ModelTrainer);
-    B -->|model.pt checkpoint| C[ComponentClassifierInference];
-    C -->|predict_image_layout| D[Layout Region Dict];
-    C -->|predict_patch_class| E[Single Patch Class ID];
+### Repository layout
+
+```
+ane_design_model/    the package: model, dataset_generator, model_trainer, inference,
+                     ml_layout_detector, benchmark
+sources/38c98b3d/    copies of design2web's layout_detector.py and types.py
+tests/               pytest tests
+docs/                MkDocs site source
+paper/               write-up (see below)
+docs/assets/figures/ the figure above, and src/figures.py that rebuilds it
 ```
 
-## API Reference
+### The paper in this repository
 
-### `ane_design_model.model.ComponentClassifier`
-CNN+MLP neural network for patch-based component classification (PyTorch `nn.Module`).
-- **Input:** `(batch, 3, 128, 128)` float32 tensor in [0, 1]
-- **Output:** `(batch, 4)` float32 logits (header, nav, card, footer)
+`paper/WebGenAI-Young2026.pdf` (source `paper/main.tex`) is the organisation's write-up of this project, not an external paper. It describes a Transformer with quantisation and pruning for the Neural Engine, and reports results on the synthetic data. The code in this repository has no Transformer, quantisation or pruning, and no file records those results, so none of it is repeated here. This is one of the organisation's experimental implementations; published code alone does not establish independent reproduction or production readiness.
 
-### `ane_design_model.model.create_model() -> ComponentClassifier`
-Factory function that returns a new `ComponentClassifier` instance.
+## Licence
 
-### `ane_design_model.inference.ComponentClassifierInference`
-Inference engine that loads a trained checkpoint and performs classification.
-- `__init__(model_path: str, device: str | None = None)` -- loads checkpoint, auto-detects device
-- `predict_patch_class(patch: np.ndarray) -> int` -- classifies a single `(128, 128, 3)` uint8 patch, returns class ID (0-3)
-- `predict_batch(patches: torch.Tensor) -> torch.Tensor` -- classifies a batch `(N, 3, 128, 128)` float32 tensor, returns `(N, 4)` logits
-- `predict_image_layout(image: np.ndarray) -> dict` -- classifies a full `(H, W, 3)` uint8 image, returns `{"header": ..., "sidebar": ..., "content": ..., "footer": ...}`
-
-### `ane_design_model.dataset_generator.DatasetGenerator`
-Generates synthetic design mockups with ground-truth component labels.
-- `__init__(seed: int = 42)`
-- `generate_synthetic_image(index: int) -> np.ndarray` -- returns a `(300, 400, 3)` uint8 RGB image
-- `generate_dataset(count: int, output_dir: str) -> LabelsDict` -- saves PNG images and `labels.json`
-
-### `ane_design_model.model_trainer.ModelTrainer`
-Trains the `ComponentClassifier` on a synthetic dataset.
-- `__init__(batch_size=16, epochs=10, learning_rate=0.001, device=None)`
-- `train(dataset_dir: str, output_path: str, verbose: bool = True) -> dict` -- trains and saves checkpoint; returns `{"train_loss": float, "val_accuracy": float, "epochs_trained": int}`
-
-### `ane_design_model` (package constants and utilities)
-- `COMPONENT_CLASSES` -- `{"header": 0, "nav": 1, "card": 2, "footer": 3}`
-- `get_component_class(region_name: str) -> int` -- maps region name (with aliases like "sidebar", "content") to class ID
-- `get_region_name(class_id: int) -> str` -- maps class ID back to canonical name
-
-## Research Background
-
-This project explores neural layout detection as an alternative to brightness-heuristic approaches for design-to-code conversion. The CNN+MLP architecture operates on fixed 128x128 patches, trading global context for simplicity and speed. On Apple Silicon, the inference path optionally accelerates via the Apple Neural Engine (ANE) when available.
-
-## Testing
-
-The project includes 10 test files covering unit tests, integration tests, and cross-module integration for the full pipeline (dataset generation, model training, inference, ML layout detection, and benchmarking). Run with:
-
-```bash
-pytest tests/
-```
-
-## Contributing
-
-Contributions are welcome! Please review the [contribution guidelines](CONTRIBUTING.md) for submitting pull requests or reporting issues.
-
-## License
-
-MIT License -- see [LICENSE](LICENSE) for details.
+MIT. See [LICENSE](LICENSE).
