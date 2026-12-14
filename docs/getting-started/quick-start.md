@@ -1,103 +1,47 @@
-# 🚀 WebGenAI Quick Start Guide
+# Quick Start
 
-Welcome to WebGenAI! This guide will get you up and running quickly with the core functionalities of the `webgenai` package.
+This generates 50 synthetic images and trains for 10 epochs on a CPU. Run it from the root of the checkout (see [Installation](installation.md)).
 
-WebGenAI provides tools for generating, training, and evaluating AI models designed for web design tasks.
+```python
+from ane_design_model.dataset_generator import DatasetGenerator
+from ane_design_model.model_trainer import ModelTrainer
 
-## Prerequisites
+generator = DatasetGenerator(seed=42)
+labels = generator.generate_dataset(count=50, output_dir="./dataset")   # images/ and labels.json
 
-Ensure you have the package installed:
+trainer = ModelTrainer(batch_size=16, epochs=10, learning_rate=0.001)
+metrics = trainer.train(dataset_dir="./dataset", output_path="./model.pt")
+print(metrics)   # {'train_loss': ..., 'val_accuracy': ..., 'epochs_trained': 10}
+```
+
+Then run the trained model on an image:
+
+```python
+import numpy as np
+from PIL import Image
+
+from ane_design_model.inference import ComponentClassifierInference
+
+engine = ComponentClassifierInference(model_path="./model.pt")
+
+image = np.array(Image.open("./dataset/images/img_001.png"))       # (300, 400, 3) uint8
+print(engine.predict_image_layout(image))
+# {'header': None,
+#  'sidebar': {'x': 0, 'y': 0, 'width': 128, 'height': 256},
+#  'content': {'x': 128, 'y': 0, 'width': 272, 'height': 256},
+#  'footer': {'x': 0, 'y': 256, 'width': 400, 'height': 44}}
+
+patch = np.random.randint(0, 255, (128, 128, 3), dtype=np.uint8)
+print(engine.predict_patch_class(patch))                            # 0 header, 1 nav, 2 card, 3 footer
+```
+
+The printed regions are from one run. Every edge is a multiple of 128 pixels, the sidebar and content boxes stop at y = 256 although the sidebar band in the image runs the full height, and there is no header. All of this follows from the fixed label grid described on the [home page](../index.md). Another run may differ in detail.
+
+## Command line
 
 ```bash
-pip install webgenai
+python -m ane_design_model.dataset_generator --count 50 --output ./dataset --seed 42
+python -m ane_design_model.benchmark --model ./model.pt --dataset ./dataset --output ./benchmark_results.json
 ```
 
-## Core Modules Overview
-
-The package is structured around several key modules:
-
-*   `ane_design_model/model.py`: Defines the core AI model architecture.
-*   `ane_design_model/model_trainer.py`: Handles the training pipeline for the model.
-*   `ane_design_model/dataset_generator.py`: Tools for creating synthetic or loading datasets.
-*   `ane_design_model/inference.py`: Used to run predictions on the trained model.
-*   `ane_design_model/ml_layout_detector.py`: Specific module for detecting elements within web layouts.
-
----
-
-## 💡 Usage Examples
-
-Here are a few practical examples demonstrating how to use the key components of WebGenAI.
-
-### Example 1: Generating a Synthetic Dataset
-
-Before training, you often need data. Use `dataset_generator.py` to create a sample dataset.
-
-```python
-from webgenai.ane_design_model.dataset_generator import DatasetGenerator
-
-# Initialize the generator
-generator = DatasetGenerator()
-
-# Generate a small batch of synthetic web design data
-print("--- Generating Synthetic Dataset ---")
-synthetic_data = generator.generate_data(num_samples=10)
-
-print(f"Successfully generated {len(synthetic_data)} samples.")
-# In a real scenario, you would save this data to disk or a database
-# print(synthetic_data[:2]) 
-```
-
-### Example 2: Training the Model
-
-Once you have data, you can train the model using `model_trainer.py`.
-
-*(Note: This example assumes you have a prepared dataset object or path.)*
-
-```python
-from webgenai.ane_design_model.model_trainer import ModelTrainer
-# Assume 'training_data' is loaded from Example 1 or a file
-# For this example, we'll use a placeholder.
-training_data = "path/to/your/web_design_data.csv" 
-
-# Initialize the trainer
-trainer = ModelTrainer()
-
-print("\n--- Starting Model Training ---")
-# Train the model. This function handles loading the model, fitting, and saving.
-trained_model_path = trainer.train(
-    data_path=training_data, 
-    epochs=10, 
-    learning_rate=0.001
-)
-
-print(f"Training complete. Model saved to: {trained_model_path}")
-```
-
-### Example 3: Performing Inference and Layout Detection
-
-After training, you use `inference.py` to get predictions. We can combine this with `ml_layout_detector.py` to see how the model interprets a new design input.
-
-```python
-from webgenai.ane_design_model.inference import ModelInferenceEngine
-from webgenai.ane_design_model.ml_layout_detector import LayoutDetector
-
-# 1. Load the trained model
-MODEL_FILE = "path/to/your/trained_model.pth" # Use the path from Example 2
-inference_engine = ModelInferenceEngine(model_path=MODEL_FILE)
-
-# 2. Prepare input (e.g., an image or HTML snippet)
-input_design_image = "path/to/new_web_design.png"
-
-# 3. Run inference to get a high-level prediction
-prediction = inference_engine.predict(input_design_image)
-print("\n--- Model Prediction Result ---")
-print(f"Overall design score: {prediction.get('score')}")
-
-# 4. Use the Layout Detector to find specific elements
-detector = LayoutDetector()
-detected_elements = detector.detect_elements(input_design_image)
-
-print("\n--- Detected Layout Elements ---")
-for element in detected_elements:
-    print(f"  - Type: {element['type']}, Bounding Box: {element['bbox']}")
-```
+The benchmark writes accuracy against the brightness heuristic (which produced the labels), a latency comparison whose "ANE" figure is the CPU time divided by an assumed 3.5, and the model file size.

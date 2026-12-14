@@ -1,52 +1,37 @@
-# Architecture: WebGenAI
+# Architecture
 
-WebGenAI is a sophisticated framework designed to automate and optimize the generation of web-based designs using advanced AI models. It integrates data generation, model training, layout detection, and inference into a cohesive pipeline. The architecture is modular, allowing for independent development, testing, and scaling of each core component, from data preparation to final design output.
+WebGenAI is a small patch classifier for the layout regions of a synthetic mockup. It has no code generation stage. The output of the pipeline is a dictionary of rectangles with the same format as [design2web](https://github.com/Automate-Capture/design2web)'s `detect_layout_regions`.
 
-## Module Relationships
-
-The following diagram illustrates the dependencies and interactions between the core modules of the WebGenAI system.
+## Module relationships
 
 ```mermaid
 graph TD
-    A[DatasetGenerator] --> B(ModelTrainer);
-    B --> C(Model);
-    C --> D[MLLayoutDetector];
-    D --> E[Inference];
-    F[Benchmark] --> C;
-    F --> E;
-    E --> G[ane_design_model/__init__.py];
-    B --> G;
-    D --> G;
-    E --> G;
+    A[DatasetGenerator] -->|images + labels.json| B(ModelTrainer)
+    B -->|model.pt| E[ComponentClassifierInference]
+    M[ComponentClassifier] --> B
+    M --> E
+    E --> D[ml_detect_layout_regions]
+    D --> F[Benchmark]
+    H[sources/38c98b3d layout_detector] -->|labels| A
+    H --> F
 ```
 
-## Module Descriptions
+## Modules
 
-| Module | Path | Role |
-| :--- | :--- | :--- |
-| **Initialization** | `ane_design_model/__init__.py` | Serves as the main entry point and package initializer for the entire WebGenAI library, managing high-level imports and configuration. |
-| **Model Core** | `ane_design_model/model.py` | Defines the core structure and architecture of the generative AI model. This module encapsulates the neural network definitions and forward/backward pass logic. |
-| **Data Generation** | `ane_design_model/dataset_generator.py` | Responsible for creating synthetic or curated datasets required for training. It handles data loading, preprocessing, and augmentation specific to web design inputs. |
-| **Model Training** | `ane_design_model/model_trainer.py` | Manages the entire training lifecycle. It takes data from `DatasetGenerator`, optimizes the `Model`, and saves trained weights. |
-| **Layout Detection** | `ane_design_model/ml_layout_detector.py` | A specialized component that analyzes existing or generated designs to identify and extract structural layout information (e.g., component placement, grid structure). |
-| **Inference Engine** | `ane_design_model/inference.py` | Handles the deployment and execution of the trained model. It takes new inputs and generates design outputs based on the learned patterns. |
-| **Benchmarking** | `ane_design_model/benchmark.py` | Provides tools to evaluate the performance of the trained models. It runs standardized tests against datasets to measure accuracy, fidelity, and efficiency. |
-| **Testing Suite** | `tests/` | Contains unit and integration tests (`unit_test_model_trainer.py`, `integration_test_model_trainer.py`) to ensure the robustness and correctness of the training and core logic components. |
+| Module | Role |
+| :--- | :--- |
+| `ane_design_model/__init__.py` | Constants (`COMPONENT_CLASSES`, `PATCH_SIZE`, training defaults), type aliases, `get_component_class` and `get_region_name`. |
+| `ane_design_model/model.py` | `ComponentClassifier`: two convolution layers and two linear layers, input `(batch, 3, 128, 128)`, 4 output logits. |
+| `ane_design_model/dataset_generator.py` | `DatasetGenerator`: draws 400 x 300 synthetic mockups and labels them with the copy of design2web's detector. |
+| `ane_design_model/model_trainer.py` | `ModelTrainer`: cuts images into 128 x 128 patches, trains with Adam and cross-entropy, saves the weights. |
+| `ane_design_model/inference.py` | `ComponentClassifierInference`: loads the weights, classifies patches, builds region boxes. Calls `ane_forward_pass` from the separate ane-trainer package if it is installed on Apple Silicon, otherwise PyTorch on the CPU. The ane-trainer path is untested. |
+| `ane_design_model/ml_layout_detector.py` | `ml_detect_layout_regions`: same signature and result as design2web's detector, using the model. |
+| `ane_design_model/benchmark.py` | Compares the model with the heuristic that produced its labels, and times inference. |
+| `sources/38c98b3d/` | Copies of design2web's `layout_detector.py` and `types.py`. |
+| `tests/` | pytest tests. |
 
-## Data Flow Explanation
+## Data flow
 
-The WebGenAI pipeline follows a distinct flow, primarily divided into a **Training Phase** and an **Inference Phase**.
-
-### 1. Training Phase (Learning)
-
-1. **Data Acquisition:** The process begins with `dataset_generator.py`, which produces structured training data.
-2. **Model Training:** This data is fed into `model_trainer.py`. The trainer iteratively feeds batches of data to the `model.py` instance, calculates the loss, and updates the model's weights using optimization algorithms.
-3. **Evaluation:** Periodically, or upon completion, `benchmark.py` is utilized. It tests the current state of the `model.py` against a validation set to quantify its performance.
-4. **Output:** The resulting optimized model weights are saved, ready for deployment.
-
-### 2. Inference Phase (Generation)
-
-1. **Input Processing:** A new design prompt or input is passed to the `inference.py` module.
-2. **Layout Analysis (Optional/Pre-processing):** If the input is an existing design, `ml_layout_detector.py` analyzes it to extract structural metadata that can guide the generation process.
-3. **Generation:** The `inference.py` module loads the trained `model.py` and executes the forward pass using the input data.
-4. **Output:** The system generates the final web design artifact, which is managed and exposed through the main package interface (`__init__.py`).
+1. **Data.** `DatasetGenerator.generate_dataset` writes `images/img_NNN.png` and `labels.json`. The generator makes the same layout in every image, so every image has the same 12 patch labels.
+2. **Training.** `ModelTrainer.train` splits the patches 80/20 at random into training and validation sets, trains, and returns `train_loss`, `val_accuracy` and `epochs_trained`.
+3. **Inference.** `predict_image_layout` classifies each patch of an image and returns, for each class, the bounding box of its patches. Box edges are multiples of 128 pixels.

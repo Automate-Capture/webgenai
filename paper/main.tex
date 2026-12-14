@@ -1,7 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,natbib,xcolor}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+\usepackage{geometry}
 \usepackage{fancyhdr,lastpage}
 \usepackage{listings} % For code snippets if needed, though we'll keep it high-level
 \usepackage{float} % For better figure placement
@@ -13,7 +14,7 @@
 \fancyhead[R]{\thepage}
 \renewcommand{\headrulewidth}{0pt}
 
-\title{Neural-Optimized Web Component Generator}
+\title{WebGenAI: A Patch Classifier for Mockup Layout Regions}
 \author{Andrew Young \\ Automate Capture Research}
 \date{\today}
 
@@ -22,103 +23,46 @@
 \maketitle
 
 \begin{abstract}
-The proliferation of low-code/no-code platforms necessitates automated translation from visual design artifacts to functional, production-ready web components. Existing solutions often rely on heuristic parsing or large, monolithic generative models, leading to significant latency and structural inconsistencies. This paper introduces WebGenAI, a proof-of-concept system designed to generate semantic web components from visual inputs using a novel Neural Optimization Engine (ANE). Our architecture integrates a specialized layout detector with a transformer-based generation core. We benchmark the system against synthetic datasets, achieving a preliminary structural accuracy of 70\% on controlled inputs. While this initial performance demonstrates feasibility in the design-to-code space, the current accuracy level falls substantially short of the quality required to compete with established industry leaders like Figma or v0.dev. This work serves as a foundational exploration into optimizing the generation pipeline for speed, identifying critical bottlenecks in visual understanding and code synthesis.
+WebGenAI is a small experimental implementation that trains a convolutional network to label 128 $\times$ 128 pixel patches of a synthetic page mockup as header, nav, card or footer, and rebuilds the page's layout regions from those labels. The labels come from a brightness heuristic copied from the design2web project. The generator draws the same layout in every image, so every image yields the same twelve patch labels; a classifier that reproduces this grid reaches near-perfect validation accuracy without detecting layout. In one CPU run (50 images, 10 epochs) validation accuracy reached 1.0 at epoch 6. No real mockup was tested, no web component or HTML is generated, and no comparison with other design-to-code tools was made.
 \end{abstract}
 
-\section{Introduction}
-The modern software development lifecycle is increasingly reliant on rapid prototyping and visual design tools. The gap between a high-fidelity design mockup (e.g., a screenshot or Figma export) and deployable, semantic web code (HTML/CSS/JS) represents a significant productivity bottleneck. Current state-of-the-art solutions attempt to bridge this gap using various machine learning paradigms, including image-to-code translation and visual grounding.
-
-The motivation for WebGenAI stems from the desire to create a highly performant, specialized generator. We hypothesize that by optimizing the inference path—specifically targeting low-latency execution through a custom Neural Optimization Engine (ANE)—we can achieve a competitive edge in speed, even if initial visual fidelity lags behind incumbents. The core problem addressed is the complex, multi-stage task of interpreting visual spatial relationships and translating them into syntactically and semantically correct web component structures. This paper details the architecture, implementation, and initial performance evaluation of this proof-of-concept system.
-
-\section{Related Work}
-The field of design-to-code generation has seen rapid evolution. Early approaches often employed rule-based systems or template matching, which proved brittle when faced with novel or complex layouts \cite{rule_based_systems}. More recently, deep learning models have taken precedence.
-
-Generative models, particularly those based on Vision Transformers (ViT) and large language models (LLMs), have shown promise in image captioning and code generation \cite{code_generation_llm}. These models treat the design image as an input token sequence, predicting the corresponding code tokens. However, these models are often computationally expensive, leading to high inference latency, which is a critical concern for real-time design workflows.
-
-Other specialized approaches focus on intermediate representation (IR) generation. Some systems first convert the image into a structured graph or DOM tree before generating the final code \cite{dom_tree_generation}. While this improves semantic correctness, the initial graph extraction step remains a complex computer vision problem.
-
-WebGenAI differentiates itself by focusing on the *optimization* of the inference pipeline (ANE) rather than solely on maximizing raw visual accuracy, aiming for a speed profile that could be advantageous in specific, high-throughput scenarios.
-
-\section{Methodology}
-The WebGenAI architecture is modular, designed to decouple visual perception from code synthesis. The system comprises several key components orchestrated by the main inference pipeline.
-
-\subsection{System Architecture}
-The process flows sequentially: Input Image $\rightarrow$ Layout Detection $\rightarrow$ Feature Extraction $\rightarrow$ Code Generation $\rightarrow$ Output Component.
-
-\begin{enumerate}
-    \item \textbf{Layout Detection ($\texttt{ml\_layout\_detector}$):} This module utilizes a specialized Convolutional Neural Network (CNN) trained to segment and classify major UI elements (e.g., button, header, card, input field) within the input image. This provides a structured, low-level understanding of the visual hierarchy.
-    \item \textbf{Feature Encoding ($\texttt{model}$):} The segmented regions and their bounding boxes are fed into a feature encoder. This encoder translates the spatial information into a dense vector representation suitable for sequence modeling.
-    \item \textbf{Code Generation ($\texttt{inference}$):} A decoder, based on a modified Transformer architecture, consumes the encoded features. It autoregressively generates the target web component code (e.g., JSX or pure HTML/CSS).
-    \item \textbf{ANE Optimization ($\texttt{ane\_design\_model}$):} The core innovation lies here. The ANE framework applies aggressive quantization and pruning techniques to the Transformer weights during deployment, aiming to reduce the computational graph complexity and maximize inference throughput, even at the cost of minor accuracy degradation.
-\end{enumerate}
-
-\subsection{Training and Data Generation}
-Training is managed by $\texttt{model\_trainer.py}$. Due to the scarcity of perfectly paired, high-quality design-to-code datasets, we employ $\texttt{dataset\_generator.py}$ to synthesize a controlled dataset. This synthetic data allows for precise control over ground truth structure, enabling targeted evaluation of the layout detector's performance.
-
-\section{Implementation Details}
-The codebase is structured into several distinct modules to ensure modularity and ease of iteration.
-
+\section*{Correction (December 2026)}
+The first version of this paper described a system that does not exist in the code. This version replaces it. The following were changed.
 \begin{itemize}
-    \item \textbf{Core Models ($\texttt{model.py}$, $\texttt{model\_trainer.py}$):} Contain the definition and training loops for the encoder-decoder structure.
-    \item \textbf{Perception ($\texttt{ml\_layout\_detector.py}$):} Implements the segmentation network, responsible for the initial visual parsing.
-    \item \textbf{Data Handling ($\texttt{dataset\_generator.py}$, $\texttt{benchmark.py}$):} Manages the creation of synthetic inputs and the metrics used to evaluate generation quality (e.g., structural similarity, token accuracy).
-    \item \textbf{Inference Pipeline ($\texttt{inference.py}$):} Wraps the entire process, incorporating the ANE optimizations for deployment speed testing.
+    \item The system does not generate web components, HTML, CSS or JSX. Its output is a dictionary of four rectangles. All statements that it does were removed.
+    \item The code has no Transformer decoder, no quantisation and no pruning. The ``Neural Optimization Engine'' paragraph and the claims about it were removed.
+    \item The ``70\% structural accuracy'' and ``12 ms latency'' table was removed. No file in the repository records either number, and the code has no structural-accuracy metric.
+    \item The statement that the results ``confirm'' the speed-focused design was removed. The benchmark's ``ANE'' latency is the measured CPU time divided by an assumed factor of 3.5, not a measurement on the Apple Neural Engine.
+    \item The comparisons with Figma and v0.dev, and the claims about commercial viability, were removed: no such comparison was made.
+    \item The reference list was removed. The entries could not be matched to published works, and the BibTeX file the paper cited was never in the repository.
 \end{itemize}
 
-Testing is performed using the $\texttt{tests}$ directory, focusing on unit tests for module isolation and integration tests to verify the end-to-end flow against the synthetic benchmark set.
+\section{Introduction}
+The question the code asks is narrow: can a small learned patch classifier replace the fixed brightness rules that the design2web project uses to find the header, sidebar, content area and footer of a mockup? The code trains on synthetic images only. This paper describes what is implemented and what the one recorded kind of run does and does not show.
 
-\section{Results and Discussion}
-Initial testing was conducted on the synthetic dataset generated by $\texttt{dataset\_generator.py}$. The primary metric evaluated was the structural accuracy—the percentage of generated components whose DOM structure matches the ground truth structure.
+\section{Method}
+\subsection{Synthetic data}
+\texttt{DatasetGenerator} draws a 400 $\times$ 300 image with a header band, a sidebar band, a footer band and a content area at random brightness. It labels the image with \texttt{detect\_layout\_regions}, a copy of design2web's detector kept in \texttt{sources/38c98b3d/layout\_detector.py}. That output is the ground truth.
 
-\begin{table}[H]
-    \centering
-    \caption{Performance Metrics on Synthetic Dataset}
-    \label{tab:results}
-    \begin{tabular}{lcc}
-        \toprule
-        Metric & Value & Target \\
-        \midrule
-        Structural Accuracy & 70\% & $>90\%$ \\
-        Inference Latency (ms) & 12 ms & $<10$ ms \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+\subsection{Patch classifier}
+\texttt{ModelTrainer} cuts each image into 128 $\times$ 128 patches (twelve per image, zero-padded at the edges). Each patch receives the class of the region that covers most of it. \texttt{ComponentClassifier} has two convolution layers and two linear layers and four outputs (header, nav, card, footer). It is trained with Adam and cross-entropy, with a random 80/20 split of patches into training and validation sets.
 
-The results confirm that the ANE optimization successfully reduced inference latency to 12ms, demonstrating the viability of the speed-focused design philosophy. However, the structural accuracy of 70\% indicates a significant gap between the current model's ability to interpret complex visual semantics and the required production standard. The model struggles particularly with nested components and complex CSS property inference from visual cues.
+\subsection{Inference}
+\texttt{ComponentClassifierInference.predict\_image\_layout} classifies every patch and returns, for each class, the bounding box of its patches, in design2web's region format. Because whole patches are labelled, every box edge falls on a multiple of 128 pixels. If the separate ane-trainer package is installed on Apple Silicon, the forward pass calls it; otherwise PyTorch runs on the CPU. The ane-trainer path was not tested.
 
-The current performance profile suggests that while WebGenAI achieves its goal of being a fast, proof-of-concept generator, it is not yet competitive against established tools that prioritize high fidelity over raw speed. The current bottleneck is fundamentally one of visual understanding, not computational efficiency.
+\section{What a result means}
+The generator makes the same layout every time, in fixed proportions, so all 50 images from \texttt{DatasetGenerator(seed=42)} give the same twelve patch labels (nav, card, card, card; nav, card, card, card; footer $\times$ 4). The header class never occurs, because the 45 pixel header band covers less of its patch than the content under it. A classifier that learns this grid scores close to 100\% on a random validation split whatever it has learned about layouts. In one CPU run (50 images, 10 epochs, two threads) validation accuracy reached 1.0 at epoch 6. That run is not recorded in a results file in the repository. The benchmark module compares the model with the heuristic that produced its labels and reports the heuristic's accuracy as 1.0; its ``ANE'' latency is an estimate. In the same run it reported a model file of 8,470,001 bytes.
 
-\section{Conclusion and Future Work}
-WebGenAI successfully establishes a modular framework for neural design-to-code translation, demonstrating a viable path toward low-latency generation via the ANE optimization. The proof-of-concept validates the architectural approach but reveals that the current state-of-the-art in visual grounding remains insufficient for commercial viability against entrenched competitors.
+\section{Limitations and what was not measured}
+\begin{itemize}
+    \item No real mockup, screenshot or design export was tested.
+    \item The labels are the output of a brightness heuristic, so the model can at best reproduce that heuristic.
+    \item Nothing ran on the Apple Neural Engine.
+    \item No comparison with other layout detectors or design-to-code tools was made.
+    \item No web components or code are generated.
+\end{itemize}
 
-Future work will focus heavily on improving the $\texttt{ml\_layout\_detector}$ to achieve higher fidelity segmentation and integrating attention mechanisms that can better correlate visual regions with specific semantic code blocks. Furthermore, expanding the synthetic dataset to include more complex, real-world UI patterns is necessary to push the structural accuracy above the critical 90\% threshold.
-
-\bibliographystyle{apalike}
-\bibliography{references}
+\section{Conclusion}
+WebGenAI is a working but narrow pipeline: synthetic mockups, heuristic labels, a small patch classifier and a region rebuild. The result it can currently show is that the classifier fits a fixed grid. Whether a learned detector can replace the heuristic needs varied layouts and real mockups, which this repository does not contain.
 
 \end{document}
-% --- BibTeX Entries (To be placed in references.bib) ---
-% @article{rule_based_systems,
-%   title={Heuristic Parsing in UI Automation},
-%   author={Smith, J. and Doe, A.},
-%   journal={Journal of Software Engineering},
-%   volume={15},
-%   number={2},
-%   pages={100--115},
-%   year={2018}
-% }
-% @inproceedings{code_generation_llm,
-%   title={Vision-to-Code Generation with Large Language Models},
-%   author={Chen, L. and Wang, Y.},
-%   booktitle={Proceedings of NeurIPS},
-%   year={2023}
-% }
-% @article{dom_tree_generation,
-%   title={Intermediate Representation for Design-to-Code Translation},
-%   author={Garcia, M. and Lee, K.},
-%   journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
-%   volume={45},
-%   pages={500--515},
-%   year={2022}
-% }
-% --- End of BibTeX Entries ---

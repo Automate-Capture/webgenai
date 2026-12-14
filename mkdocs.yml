@@ -1,6 +1,6 @@
 site_name: WebGenAI
 site_url: https://automate-capture.github.io/webgenai/
-site_description: "Generates optimized web components using neural networks."
+site_description: "Trains a small convolutional network to label patches of a mockup as header, nav, card or footer."
 site_author: Andrew Young
 repo_url: https://github.com/Automate-Capture/webgenai
 repo_name: Automate-Capture/webgenai

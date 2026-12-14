@@ -1,66 +1,24 @@
 # WebGenAI
 
-<div class="hero">
-  <div class="container">
-    <h1 class="display-1 text-center">WebGenAI</h1>
-    <p class="lead text-center mt-3">Generates optimized, high-performance web components using the power of neural networks.</p>
-    <div class="d-flex justify-content-center mt-4">
-      <a href="getting_started.md" class="btn btn-primary btn-lg me-3">🚀 Get Started</a>
-      <a href="#features" class="btn btn-outline-secondary btn-lg">Explore Features</a>
-    </div>
-  </div>
-</div>
+WebGenAI trains a small convolutional network to label 128 x 128 pixel patches of a page mockup as header, nav, card or footer, and rebuilds the page's layout regions from those labels.
 
----
+**Status.** An experimental implementation, run from a source checkout. It does not generate web components or HTML. Its output is a dictionary of four rectangles. It is trained only on synthetic images whose labels come from a brightness heuristic, and no trained model or result file is in the repository.
 
-## ✨ Key Capabilities
+![A synthetic mockup is labelled by a brightness heuristic, cut into twelve 128 pixel patches, and a small classifier is trained to name each patch. The training label and the classifier output are the same grid for every generated image.](assets/figures/patches-light.svg#only-light)
+![A synthetic mockup is labelled by a brightness heuristic, cut into twelve 128 pixel patches, and a small classifier is trained to name each patch. The training label and the classifier output are the same grid for every generated image.](assets/figures/patches-dark.svg#only-dark)
 
-WebGenAI leverages cutting-edge AI to transform design concepts into production-ready, optimized web components.
+## What it does
 
-<div class="row mt-5" id="features">
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center p-4">
-        <i class="bi bi-cpu fs-1 text-primary mb-3"></i>
-        <h5 class="card-title">Neural Optimization</h5>
-        <p class="card-text">Our models analyze design intent and generate code optimized for speed, bundle size, and rendering efficiency.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center p-4">
-        <i class="bi bi-code-slash fs-1 text-success mb-3"></i>
-        <h5 class="card-title">Component Generation</h5>
-        <p class="card-text">Instantly generate complex, reusable components (buttons, forms, layouts) from simple prompts or sketches.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center p-4">
-        <i class="bi bi-lightning-charge fs-1 text-warning mb-3"></i>
-        <h5 class="card-title">Performance First</h5>
-        <p class="card-text">Components are inherently designed for modern web standards, ensuring lightning-fast load times and smooth UX.</p>
-      </div>
-    </div>
-  </div>
-</div>
+1. `DatasetGenerator` draws a 400 x 300 synthetic mockup with a header band, a sidebar band, a footer band and a content area, and labels it with the layout detector copied from [design2web](https://github.com/Automate-Capture/design2web).
+2. `ModelTrainer` cuts each image into 128 x 128 patches (12 per image), gives each patch the class of the region that covers most of it, and trains `ComponentClassifier` with Adam and cross-entropy.
+3. `ComponentClassifierInference.predict_image_layout` classifies every patch of a new image and returns, for each class, the bounding box of its patches. Every box edge falls on a multiple of 128 pixels.
 
----
+## What a result means
 
-## 🛠️ Quick Installation
+The generator makes the same layout every time, so all 50 images from `DatasetGenerator(seed=42)` give the same 12 labels. The `header` class never occurs. A classifier that learns this fixed grid scores close to 100% on its validation split whatever it has learned about layouts. In one CPU run (50 images, 10 epochs) validation accuracy reached 1.0 at epoch 6. No real mockup was tested, and no result file is recorded in the repository.
 
-Getting started with WebGenAI is as simple as a single command.
+The benchmark module compares the model with the heuristic that produced its labels. Its "ANE" latency is an estimate that assumes a 3.5x speed-up on the measured CPU time, not a measurement on the Apple Neural Engine.
 
-<div class="alert alert-info mt-4" role="alert">
-  <h4 class="alert-heading">Installation</h4>
-  <p>Install the core library using npm:</p>
-  <div class="text-center">
-    <code class="p-2 bg-light rounded d-inline-block">npm install @webgenai/core</code>
-  </div>
-</div>
+## Install
 
-<div class="text-center mt-4">
-  <a href="getting_started.md" class="btn btn-primary btn-lg">Start Building Now &rarr;</a>
-</div>
+The repository is not on PyPI. See [Installation](getting-started/installation.md) and the [Quick Start](getting-started/quick-start.md).

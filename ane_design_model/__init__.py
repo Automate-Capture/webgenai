@@ -1,7 +1,7 @@
 """ANE Design Model Package - Shared types, constants, and utility functions.
 
 This module defines all cross-component types, constants, and configuration defaults
-for the neural design-to-HTML component classifier.
+for the patch classifier that labels mockup regions as header, nav, card or footer.
 """
 
 from typing import TypeAlias

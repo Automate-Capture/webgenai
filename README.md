@@ -33,7 +33,7 @@ cd webgenai
 pip install numpy torch pillow
 ```
 
-The repository is `webgenai`; the Python package is `ane_design_model`. Run Python from the checkout, Python 3.10 or later. Installing the checkout with pip is untested, and `pyproject.toml` lists NumPy and PyTorch but not Pillow, which `dataset_generator` imports.
+The repository is `webgenai`; the Python package is `ane_design_model`. Run Python from the checkout, Python 3.10 or later. `pip install -e .` from the checkout also works (checked with `--no-deps`); the package list in `pyproject.toml` names `ane_design_model` explicitly because the project name differs.
 
 ## Try it
 
@@ -81,7 +81,7 @@ python -m ane_design_model.dataset_generator --count 50 --output ./dataset --see
 python -m ane_design_model.benchmark --model ./model.pt --dataset ./dataset --output ./benchmark_results.json
 ```
 
-The benchmark command is untested.
+In one CPU run on the 50-image dataset above, the benchmark reported accuracy 1.0 for both the model and the heuristic, a model file of 8,470,001 bytes, and an "ANE" latency that is the CPU time divided by the assumed 3.5.
 
 ## Reference
 
