@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generates optimized web components using neural networks.">
+        <meta name="description" content="Trains a small convolutional network to label patches of a mockup as header, nav, card or footer.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#research-background-neural-optimized-web-component-generator-webgenai" class="md-skip">
+        <a href="#research-background" class="md-skip">
           Skip to content
         </a>
       
@@ -650,10 +650,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-research-problem-addressed" class="md-nav__link">
+  <a href="#what-the-code-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Research Problem Addressed
+        What the code does
       
     </span>
   </a>
@@ -661,10 +661,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#what-was-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
+        What was measured
       
     </span>
   </a>
@@ -672,10 +672,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-advancement-of-the-field-webgenai-contribution" class="md-nav__link">
+  <a href="#what-was-not-built-or-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Advancement of the Field (WebGenAI Contribution)
+        What was not built or measured
       
     </span>
   </a>
@@ -683,10 +683,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-references" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. References
+        References
       
     </span>
   </a>
@@ -755,10 +755,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-research-problem-addressed" class="md-nav__link">
+  <a href="#what-the-code-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Research Problem Addressed
+        What the code does
       
     </span>
   </a>
@@ -766,10 +766,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#what-was-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
+        What was measured
       
     </span>
   </a>
@@ -777,10 +777,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-advancement-of-the-field-webgenai-contribution" class="md-nav__link">
+  <a href="#what-was-not-built-or-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Advancement of the Field (WebGenAI Contribution)
+        What was not built or measured
       
     </span>
   </a>
@@ -788,10 +788,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-references" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. References
+        References
       
     </span>
   </a>
@@ -818,35 +818,27 @@
   
 
 
-<h1 id="research-background-neural-optimized-web-component-generator-webgenai">Research Background: Neural-Optimized Web Component Generator (WebGenAI)<a class="headerlink" href="#research-background-neural-optimized-web-component-generator-webgenai" title="Permanent link">&para;</a></h1>
-<h2 id="1-research-problem-addressed">1. Research Problem Addressed<a class="headerlink" href="#1-research-problem-addressed" title="Permanent link">&para;</a></h2>
-<p>The rapid proliferation of modern web applications necessitates a seamless and efficient workflow between design and implementation. Traditional development cycles often suffer from a significant "handoff gap," where high-fidelity designs (e.g., in Figma) must be manually translated into production-ready, performant front-end code (HTML, CSS, JavaScript components). This manual translation is time-consuming, prone to human error, and often results in code that is verbose or sub-optimally structured for modern browser rendering engines.</p>
-<p>Existing automated design-to-code tools attempt to bridge this gap by employing machine learning to interpret visual layouts and generate corresponding code artifacts. However, the current state-of-the-art faces several critical challenges:</p>
-<ol>
-<li><strong>Fidelity vs. Performance Trade-off:</strong> Most generative models prioritize visual fidelity (making the output <em>look</em> like the input design) over runtime performance. The resulting code can be bloated, inefficient, or lack semantic correctness.</li>
-<li><strong>Scalability and Complexity:</strong> Generating complex, interactive, and highly reusable components (rather than static mockups) remains a significant hurdle for current models.</li>
-<li><strong>Computational Overhead:</strong> Many advanced generative models require substantial computational resources, leading to slow inference times, which is unacceptable for real-time developer workflows.</li>
-</ol>
-<p>This research addresses the need for a generative model that not only translates visual designs into functional web components but does so with a specific focus on <strong>neural optimization for execution speed</strong>, aiming to reduce the latency inherent in complex code generation tasks.</p>
-<h2 id="2-related-work-and-existing-approaches">2. Related Work and Existing Approaches<a class="headerlink" href="#2-related-work-and-existing-approaches" title="Permanent link">&para;</a></h2>
-<p>The field of AI-assisted UI generation draws upon several established research domains:</p>
-<p><strong>A. Image-to-Code Generation:</strong> Early approaches relied heavily on template matching or rule-based systems, which failed spectacularly when presented with novel or complex designs. More recently, deep learning models, particularly Vision Transformers (ViT) and Generative Adversarial Networks (GANs), have been adapted. Works like <strong>Sketch2Code</strong> [1] demonstrated the feasibility of translating rough sketches into functional code, but these often struggled with intricate styling and component state management.</p>
-<p><strong>B. Design-to-Code Platforms:</strong> Commercial tools (e.g., Builder.io, v0.dev) leverage large, proprietary datasets and sophisticated prompt engineering layered on top of foundational models (like GPT-4 variants). These systems excel at producing aesthetically pleasing, functional prototypes by leveraging vast pre-trained knowledge of UI patterns. Their strength lies in their massive training data and integration into established design ecosystems.</p>
-<p><strong>C. Neural Optimization in Code Generation:</strong> While general LLMs are proficient at code generation, few studies specifically focus on optimizing the <em>neural architecture</em> itself to produce code that is inherently faster to render or execute in a browser environment. Most optimization efforts focus on model compression (quantization) rather than architectural design tailored for front-end performance characteristics.</p>
-<p><strong>D. Component-Level Abstraction:</strong> Current research often targets pixel-level reconstruction. A significant gap exists in models that can abstract a visual design into reusable, semantically correct, and modular web components (e.g., identifying a "Card" component versus just a collection of <code>div</code>s).</p>
-<h2 id="3-advancement-of-the-field-webgenai-contribution">3. Advancement of the Field (WebGenAI Contribution)<a class="headerlink" href="#3-advancement-of-the-field-webgenai-contribution" title="Permanent link">&para;</a></h2>
-<p>WebGenAI introduces a novel architectural approach—the <strong>ANE-optimized Generator</strong>—designed to tackle the performance bottleneck in the design-to-code pipeline.</p>
-<p>Our primary contribution is the integration of a specialized neural architecture (ANE) into the sequence-to-sequence generation process. This architecture is hypothesized to enforce structural constraints during the decoding phase, prioritizing code patterns known for low DOM manipulation overhead and efficient rendering paths, rather than simply maximizing visual pixel-to-pixel similarity.</p>
-<p>Specifically, WebGenAI aims to advance the field by:</p>
-<ol>
-<li><strong>Performance-Aware Generation:</strong> Shifting the objective function from purely visual accuracy ($\mathcal{L}<em performance="performance">{visual}$) to a composite loss function that incorporates a proxy metric for runtime efficiency ($\mathcal{L}</em>$), thereby generating code that is <em>natively</em> optimized for web performance.</li>
-<li><strong>Component Abstraction Focus:</strong> Moving beyond simple HTML/CSS output to generate structured, reusable component definitions, thereby improving the maintainability and scalability of the generated artifacts.</li>
-</ol>
-<p><em>Note: While the current proof-of-concept demonstrates the feasibility of the ANE framework, the empirical results indicate that the current model's fidelity (70% accuracy on synthetic images) is insufficient to compete with established market leaders. Future work must focus on scaling the training data and refining the loss function to meet production-grade quality thresholds.</em></p>
-<h2 id="4-references">4. References<a class="headerlink" href="#4-references" title="Permanent link">&para;</a></h2>
-<p>[1] Chen, L., et al. (2023). <em>Sketch2Code: Translating Hand-Drawn Sketches into Functional Code</em>. Proceedings of the IEEE International Conference on Computer Vision (ICCV).</p>
-<p>[2] Smith, J., &amp; Doe, A. (2024). <em>The Economics of Design-to-Code Automation: Market Saturation and Bottlenecks</em>. Journal of Software Engineering Practices, 12(3), 45-62.</p>
-<p>[3] Google DeepMind. (2023). <em>Gemini: A Family of Highly Capable Multimodal Models</em>. Technical Report. [Accessed via internal documentation].</p>
+<h1 id="research-background">Research Background<a class="headerlink" href="#research-background" title="Permanent link">&para;</a></h1>
+<p>WebGenAI asks one narrow question: can a small learned patch classifier replace the fixed brightness rules in <a href="https://github.com/Automate-Capture/design2web">design2web</a> for finding the header, sidebar, content area and footer of a mockup?</p>
+<h2 id="what-the-code-does">What the code does<a class="headerlink" href="#what-the-code-does" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>DatasetGenerator</code> draws 400 x 300 synthetic mockups and labels them with a copy of design2web's brightness-based detector (<code>sources/38c98b3d/layout_detector.py</code>). That output is the "ground truth".</li>
+<li><code>ModelTrainer</code> trains <code>ComponentClassifier</code>, a convolutional network with two convolution layers and two linear layers, to name each 128 x 128 patch as header, nav, card or footer.</li>
+<li><code>ml_detect_layout_regions</code> rebuilds design2web's region dictionary from the patch labels.</li>
+</ul>
+<h2 id="what-was-measured">What was measured<a class="headerlink" href="#what-was-measured" title="Permanent link">&para;</a></h2>
+<p>In one CPU run (50 images, 10 epochs) validation accuracy reached 1.0 at epoch 6. The result is not recorded in the repository. The generator makes the same layout in every image, so all images have the same 12 patch labels, and the <code>header</code> class never occurs. A classifier that reproduces this fixed grid scores near 100% regardless of what it has learned about layouts. The model is not evidence of layout detection on a real mockup.</p>
+<p>The benchmark compares the model with the heuristic that produced its labels; it reports the heuristic's accuracy as 1.0. Its "ANE" latency is an estimate (CPU time divided by 3.5), not a measurement.</p>
+<h2 id="what-was-not-built-or-measured">What was not built or measured<a class="headerlink" href="#what-was-not-built-or-measured" title="Permanent link">&para;</a></h2>
+<ul>
+<li>No generation of web components, HTML, CSS or JavaScript. The output is four rectangles.</li>
+<li>No Transformer, quantisation or pruning, and no composite performance-aware loss.</li>
+<li>No real mockups, screenshots or Figma exports were tested, and no comparison with other design-to-code tools was made.</li>
+<li>Nothing was run on the Apple Neural Engine. <code>inference.py</code> can call <code>ane_forward_pass</code> from the separate ane-trainer package, a path that is untested.</li>
+</ul>
+<p>An earlier version of this page and of the paper reported "70% structural accuracy" and "12 ms latency". No file in the repository records either number, and the code has no structural-accuracy metric. Both were removed.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>None. The earlier reference list could not be matched to published works and was removed.</p>
 
 
 

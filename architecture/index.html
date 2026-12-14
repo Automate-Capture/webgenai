@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generates optimized web components using neural networks.">
+        <meta name="description" content="Trains a small convolutional network to label patches of a mockup as header, nav, card or footer.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#architecture-webgenai" class="md-skip">
+        <a href="#architecture" class="md-skip">
           Skip to content
         </a>
       
@@ -599,7 +599,7 @@
   <a href="#module-relationships" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Relationships
+        Module relationships
       
     </span>
   </a>
@@ -607,10 +607,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Descriptions
+        Modules
       
     </span>
   </a>
@@ -618,41 +618,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-flow-explanation" class="md-nav__link">
+  <a href="#data-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data Flow Explanation
+        Data flow
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Data Flow Explanation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-training-phase-learning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Training Phase (Learning)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-inference-phase-generation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Inference Phase (Generation)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -775,7 +747,7 @@
   <a href="#module-relationships" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Relationships
+        Module relationships
       
     </span>
   </a>
@@ -783,10 +755,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Descriptions
+        Modules
       
     </span>
   </a>
@@ -794,41 +766,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-flow-explanation" class="md-nav__link">
+  <a href="#data-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data Flow Explanation
+        Data flow
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Data Flow Explanation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-training-phase-learning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Training Phase (Learning)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-inference-phase-generation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Inference Phase (Generation)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -852,88 +796,70 @@
   
 
 
-<h1 id="architecture-webgenai">Architecture: WebGenAI<a class="headerlink" href="#architecture-webgenai" title="Permanent link">&para;</a></h1>
-<p>WebGenAI is a sophisticated framework designed to automate and optimize the generation of web-based designs using advanced AI models. It integrates data generation, model training, layout detection, and inference into a cohesive pipeline. The architecture is modular, allowing for independent development, testing, and scaling of each core component, from data preparation to final design output.</p>
-<h2 id="module-relationships">Module Relationships<a class="headerlink" href="#module-relationships" title="Permanent link">&para;</a></h2>
-<p>The following diagram illustrates the dependencies and interactions between the core modules of the WebGenAI system.</p>
+<h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
+<p>WebGenAI is a small patch classifier for the layout regions of a synthetic mockup. It has no code generation stage. The output of the pipeline is a dictionary of rectangles with the same format as <a href="https://github.com/Automate-Capture/design2web">design2web</a>'s <code>detect_layout_regions</code>.</p>
+<h2 id="module-relationships">Module relationships<a class="headerlink" href="#module-relationships" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>graph TD
-    A[DatasetGenerator] --&gt; B(ModelTrainer);
-    B --&gt; C(Model);
-    C --&gt; D[MLLayoutDetector];
-    D --&gt; E[Inference];
-    F[Benchmark] --&gt; C;
-    F --&gt; E;
-    E --&gt; G[ane_design_model/__init__.py];
-    B --&gt; G;
-    D --&gt; G;
-    E --&gt; G;</code></pre>
-<h2 id="module-descriptions">Module Descriptions<a class="headerlink" href="#module-descriptions" title="Permanent link">&para;</a></h2>
+    A[DatasetGenerator] --&gt;|images + labels.json| B(ModelTrainer)
+    B --&gt;|model.pt| E[ComponentClassifierInference]
+    M[ComponentClassifier] --&gt; B
+    M --&gt; E
+    E --&gt; D[ml_detect_layout_regions]
+    D --&gt; F[Benchmark]
+    H[sources/38c98b3d layout_detector] --&gt;|labels| A
+    H --&gt; F</code></pre>
+<h2 id="modules">Modules<a class="headerlink" href="#modules" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Module</th>
-<th style="text-align: left;">Path</th>
 <th style="text-align: left;">Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Initialization</strong></td>
 <td style="text-align: left;"><code>ane_design_model/__init__.py</code></td>
-<td style="text-align: left;">Serves as the main entry point and package initializer for the entire WebGenAI library, managing high-level imports and configuration.</td>
+<td style="text-align: left;">Constants (<code>COMPONENT_CLASSES</code>, <code>PATCH_SIZE</code>, training defaults), type aliases, <code>get_component_class</code> and <code>get_region_name</code>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Model Core</strong></td>
 <td style="text-align: left;"><code>ane_design_model/model.py</code></td>
-<td style="text-align: left;">Defines the core structure and architecture of the generative AI model. This module encapsulates the neural network definitions and forward/backward pass logic.</td>
+<td style="text-align: left;"><code>ComponentClassifier</code>: two convolution layers and two linear layers, input <code>(batch, 3, 128, 128)</code>, 4 output logits.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Data Generation</strong></td>
 <td style="text-align: left;"><code>ane_design_model/dataset_generator.py</code></td>
-<td style="text-align: left;">Responsible for creating synthetic or curated datasets required for training. It handles data loading, preprocessing, and augmentation specific to web design inputs.</td>
+<td style="text-align: left;"><code>DatasetGenerator</code>: draws 400 x 300 synthetic mockups and labels them with the copy of design2web's detector.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Model Training</strong></td>
 <td style="text-align: left;"><code>ane_design_model/model_trainer.py</code></td>
-<td style="text-align: left;">Manages the entire training lifecycle. It takes data from <code>DatasetGenerator</code>, optimizes the <code>Model</code>, and saves trained weights.</td>
+<td style="text-align: left;"><code>ModelTrainer</code>: cuts images into 128 x 128 patches, trains with Adam and cross-entropy, saves the weights.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Layout Detection</strong></td>
-<td style="text-align: left;"><code>ane_design_model/ml_layout_detector.py</code></td>
-<td style="text-align: left;">A specialized component that analyzes existing or generated designs to identify and extract structural layout information (e.g., component placement, grid structure).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Inference Engine</strong></td>
 <td style="text-align: left;"><code>ane_design_model/inference.py</code></td>
-<td style="text-align: left;">Handles the deployment and execution of the trained model. It takes new inputs and generates design outputs based on the learned patterns.</td>
+<td style="text-align: left;"><code>ComponentClassifierInference</code>: loads the weights, classifies patches, builds region boxes. Calls <code>ane_forward_pass</code> from the separate ane-trainer package if it is installed on Apple Silicon, otherwise PyTorch on the CPU. The ane-trainer path is untested.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Benchmarking</strong></td>
+<td style="text-align: left;"><code>ane_design_model/ml_layout_detector.py</code></td>
+<td style="text-align: left;"><code>ml_detect_layout_regions</code>: same signature and result as design2web's detector, using the model.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>ane_design_model/benchmark.py</code></td>
-<td style="text-align: left;">Provides tools to evaluate the performance of the trained models. It runs standardized tests against datasets to measure accuracy, fidelity, and efficiency.</td>
+<td style="text-align: left;">Compares the model with the heuristic that produced its labels, and times inference.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Testing Suite</strong></td>
+<td style="text-align: left;"><code>sources/38c98b3d/</code></td>
+<td style="text-align: left;">Copies of design2web's <code>layout_detector.py</code> and <code>types.py</code>.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>tests/</code></td>
-<td style="text-align: left;">Contains unit and integration tests (<code>unit_test_model_trainer.py</code>, <code>integration_test_model_trainer.py</code>) to ensure the robustness and correctness of the training and core logic components.</td>
+<td style="text-align: left;">pytest tests.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="data-flow-explanation">Data Flow Explanation<a class="headerlink" href="#data-flow-explanation" title="Permanent link">&para;</a></h2>
-<p>The WebGenAI pipeline follows a distinct flow, primarily divided into a <strong>Training Phase</strong> and an <strong>Inference Phase</strong>.</p>
-<h3 id="1-training-phase-learning">1. Training Phase (Learning)<a class="headerlink" href="#1-training-phase-learning" title="Permanent link">&para;</a></h3>
+<h2 id="data-flow">Data flow<a class="headerlink" href="#data-flow" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Data Acquisition:</strong> The process begins with <code>dataset_generator.py</code>, which produces structured training data.</li>
-<li><strong>Model Training:</strong> This data is fed into <code>model_trainer.py</code>. The trainer iteratively feeds batches of data to the <code>model.py</code> instance, calculates the loss, and updates the model's weights using optimization algorithms.</li>
-<li><strong>Evaluation:</strong> Periodically, or upon completion, <code>benchmark.py</code> is utilized. It tests the current state of the <code>model.py</code> against a validation set to quantify its performance.</li>
-<li><strong>Output:</strong> The resulting optimized model weights are saved, ready for deployment.</li>
-</ol>
-<h3 id="2-inference-phase-generation">2. Inference Phase (Generation)<a class="headerlink" href="#2-inference-phase-generation" title="Permanent link">&para;</a></h3>
-<ol>
-<li><strong>Input Processing:</strong> A new design prompt or input is passed to the <code>inference.py</code> module.</li>
-<li><strong>Layout Analysis (Optional/Pre-processing):</strong> If the input is an existing design, <code>ml_layout_detector.py</code> analyzes it to extract structural metadata that can guide the generation process.</li>
-<li><strong>Generation:</strong> The <code>inference.py</code> module loads the trained <code>model.py</code> and executes the forward pass using the input data.</li>
-<li><strong>Output:</strong> The system generates the final web design artifact, which is managed and exposed through the main package interface (<code>__init__.py</code>).</li>
+<li><strong>Data.</strong> <code>DatasetGenerator.generate_dataset</code> writes <code>images/img_NNN.png</code> and <code>labels.json</code>. The generator makes the same layout in every image, so every image has the same 12 patch labels.</li>
+<li><strong>Training.</strong> <code>ModelTrainer.train</code> splits the patches 80/20 at random into training and validation sets, trains, and returns <code>train_loss</code>, <code>val_accuracy</code> and <code>epochs_trained</code>.</li>
+<li><strong>Inference.</strong> <code>predict_image_layout</code> classifies each patch of an image and returns, for each class, the bounding box of its patches. Box edges are multiples of 128 pixels.</li>
 </ol>
 
 

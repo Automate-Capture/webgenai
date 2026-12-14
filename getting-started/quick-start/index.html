@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generates optimized web components using neural networks.">
+        <meta name="description" content="Trains a small convolutional network to label patches of a mockup as header, nav, card or footer.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#webgenai-quick-start-guide" class="md-skip">
+        <a href="#quick-start" class="md-skip">
           Skip to content
         </a>
       
@@ -566,74 +566,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#command-line" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prerequisites
+        Command line
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#core-modules-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Core Modules Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#usage-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💡 Usage Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="💡 Usage Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-generating-a-synthetic-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Generating a Synthetic Dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-training-the-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Training the Model
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-performing-inference-and-layout-detection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Performing Inference and Layout Detection
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -788,74 +727,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#command-line" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prerequisites
+        Command line
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#core-modules-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Core Modules Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#usage-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        💡 Usage Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="💡 Usage Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-generating-a-synthetic-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Generating a Synthetic Dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-training-the-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Training the Model
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-performing-inference-and-layout-detection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Performing Inference and Layout Detection
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -879,86 +757,42 @@
   
 
 
-<h1 id="webgenai-quick-start-guide">🚀 WebGenAI Quick Start Guide<a class="headerlink" href="#webgenai-quick-start-guide" title="Permanent link">&para;</a></h1>
-<p>Welcome to WebGenAI! This guide will get you up and running quickly with the core functionalities of the <code>webgenai</code> package.</p>
-<p>WebGenAI provides tools for generating, training, and evaluating AI models designed for web design tasks.</p>
-<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
-<p>Ensure you have the package installed:</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>webgenai
+<h1 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
+<p>This generates 50 synthetic images and trains for 10 epochs on a CPU. Run it from the root of the checkout (see <a href="../installation/">Installation</a>).</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ane_design_model.dataset_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetGenerator</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ane_design_model.model_trainer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelTrainer</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">generator</span> <span class="o">=</span> <span class="n">DatasetGenerator</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">labels</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_dataset</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">"./dataset"</span><span class="p">)</span>   <span class="c1"># images/ and labels.json</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">trainer</span> <span class="o">=</span> <span class="n">ModelTrainer</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">metrics</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">dataset_dir</span><span class="o">=</span><span class="s2">"./dataset"</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="s2">"./model.pt"</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">metrics</span><span class="p">)</span>   <span class="c1"># {'train_loss': ..., 'val_accuracy': ..., 'epochs_trained': 10}</span>
 </code></pre></div>
-<h2 id="core-modules-overview">Core Modules Overview<a class="headerlink" href="#core-modules-overview" title="Permanent link">&para;</a></h2>
-<p>The package is structured around several key modules:</p>
-<ul>
-<li><code>ane_design_model/model.py</code>: Defines the core AI model architecture.</li>
-<li><code>ane_design_model/model_trainer.py</code>: Handles the training pipeline for the model.</li>
-<li><code>ane_design_model/dataset_generator.py</code>: Tools for creating synthetic or loading datasets.</li>
-<li><code>ane_design_model/inference.py</code>: Used to run predictions on the trained model.</li>
-<li><code>ane_design_model/ml_layout_detector.py</code>: Specific module for detecting elements within web layouts.</li>
-</ul>
-<hr />
-<h2 id="usage-examples">💡 Usage Examples<a class="headerlink" href="#usage-examples" title="Permanent link">&para;</a></h2>
-<p>Here are a few practical examples demonstrating how to use the key components of WebGenAI.</p>
-<h3 id="example-1-generating-a-synthetic-dataset">Example 1: Generating a Synthetic Dataset<a class="headerlink" href="#example-1-generating-a-synthetic-dataset" title="Permanent link">&para;</a></h3>
-<p>Before training, you often need data. Use <code>dataset_generator.py</code> to create a sample dataset.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">webgenai.ane_design_model.dataset_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetGenerator</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Initialize the generator</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">generator</span> <span class="o">=</span> <span class="n">DatasetGenerator</span><span class="p">()</span>
+<p>Then run the trained model on an image:</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ane_design_model.inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComponentClassifierInference</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Generate a small batch of synthetic web design data</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--- Generating Synthetic Dataset ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">synthetic_data</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_data</span><span class="p">(</span><span class="n">num_samples</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Successfully generated </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">synthetic_data</span><span class="p">)</span><span class="si">}</span><span class="s2"> samples.&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># In a real scenario, you would save this data to disk or a database</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># print(synthetic_data[:2]) </span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">engine</span> <span class="o">=</span> <span class="n">ComponentClassifierInference</span><span class="p">(</span><span class="n">model_path</span><span class="o">=</span><span class="s2">"./model.pt"</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"./dataset/images/img_001.png"</span><span class="p">))</span>       <span class="c1"># (300, 400, 3) uint8</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">engine</span><span class="o">.</span><span class="n">predict_image_layout</span><span class="p">(</span><span class="n">image</span><span class="p">))</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1"># {'header': None,</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1">#  'sidebar': {'x': 0, 'y': 0, 'width': 128, 'height': 256},</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1">#  'content': {'x': 128, 'y': 0, 'width': 272, 'height': 256},</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1">#  'footer': {'x': 0, 'y': 256, 'width': 400, 'height': 44}}</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">patch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">engine</span><span class="o">.</span><span class="n">predict_patch_class</span><span class="p">(</span><span class="n">patch</span><span class="p">))</span>                            <span class="c1"># 0 header, 1 nav, 2 card, 3 footer</span>
 </code></pre></div>
-<h3 id="example-2-training-the-model">Example 2: Training the Model<a class="headerlink" href="#example-2-training-the-model" title="Permanent link">&para;</a></h3>
-<p>Once you have data, you can train the model using <code>model_trainer.py</code>.</p>
-<p><em>(Note: This example assumes you have a prepared dataset object or path.)</em></p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">webgenai.ane_design_model.model_trainer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelTrainer</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># Assume &#39;training_data&#39; is loaded from Example 1 or a file</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># For this example, we&#39;ll use a placeholder.</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">training_data</span> <span class="o">=</span> <span class="s2">&quot;path/to/your/web_design_data.csv&quot;</span> 
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># Initialize the trainer</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">trainer</span> <span class="o">=</span> <span class="n">ModelTrainer</span><span class="p">()</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Starting Model Training ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Train the model. This function handles loading the model, fitting, and saving.</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">trained_model_path</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">data_path</span><span class="o">=</span><span class="n">training_data</span><span class="p">,</span> 
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> 
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.001</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">)</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Training complete. Model saved to: </span><span class="si">{</span><span class="n">trained_model_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<p>The printed regions are from one run. Every edge is a multiple of 128 pixels, the sidebar and content boxes stop at y = 256 although the sidebar band in the image runs the full height, and there is no header. All of this follows from the fixed label grid described on the <a href="../../">home page</a>. Another run may differ in detail.</p>
+<h2 id="command-line">Command line<a class="headerlink" href="#command-line" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>ane_design_model.dataset_generator<span class="w"> </span>--count<span class="w"> </span><span class="m">50</span><span class="w"> </span>--output<span class="w"> </span>./dataset<span class="w"> </span>--seed<span class="w"> </span><span class="m">42</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>-m<span class="w"> </span>ane_design_model.benchmark<span class="w"> </span>--model<span class="w"> </span>./model.pt<span class="w"> </span>--dataset<span class="w"> </span>./dataset<span class="w"> </span>--output<span class="w"> </span>./benchmark_results.json
 </code></pre></div>
-<h3 id="example-3-performing-inference-and-layout-detection">Example 3: Performing Inference and Layout Detection<a class="headerlink" href="#example-3-performing-inference-and-layout-detection" title="Permanent link">&para;</a></h3>
-<p>After training, you use <code>inference.py</code> to get predictions. We can combine this with <code>ml_layout_detector.py</code> to see how the model interprets a new design input.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">webgenai.ane_design_model.inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelInferenceEngine</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">webgenai.ane_design_model.ml_layout_detector</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutDetector</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># 1. Load the trained model</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">MODEL_FILE</span> <span class="o">=</span> <span class="s2">&quot;path/to/your/trained_model.pth&quot;</span> <span class="c1"># Use the path from Example 2</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">inference_engine</span> <span class="o">=</span> <span class="n">ModelInferenceEngine</span><span class="p">(</span><span class="n">model_path</span><span class="o">=</span><span class="n">MODEL_FILE</span><span class="p">)</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># 2. Prepare input (e.g., an image or HTML snippet)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">input_design_image</span> <span class="o">=</span> <span class="s2">&quot;path/to/new_web_design.png&quot;</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="c1"># 3. Run inference to get a high-level prediction</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">prediction</span> <span class="o">=</span> <span class="n">inference_engine</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">input_design_image</span><span class="p">)</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Model Prediction Result ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overall design score: </span><span class="si">{</span><span class="n">prediction</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;score&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># 4. Use the Layout Detector to find specific elements</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="n">detector</span> <span class="o">=</span> <span class="n">LayoutDetector</span><span class="p">()</span>
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">detected_elements</span> <span class="o">=</span> <span class="n">detector</span><span class="o">.</span><span class="n">detect_elements</span><span class="p">(</span><span class="n">input_design_image</span><span class="p">)</span>
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Detected Layout Elements ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">detected_elements</span><span class="p">:</span>
-<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  - Type: </span><span class="si">{</span><span class="n">element</span><span class="p">[</span><span class="s1">&#39;type&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, Bounding Box: </span><span class="si">{</span><span class="n">element</span><span class="p">[</span><span class="s1">&#39;bbox&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div>
+<p>The benchmark writes accuracy against the brightness heuristic (which produced the labels), a latency comparison whose "ANE" figure is the CPU time divided by an assumed 3.5, and the model file size.</p>
 
 
 

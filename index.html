@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generates optimized web components using neural networks.">
+        <meta name="description" content="Trains a small convolutional network to label patches of a mockup as header, nav, card or footer.">
       
       
         <meta name="author" content="Andrew Young">
@@ -452,10 +452,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#key-capabilities" class="md-nav__link">
+  <a href="#what-it-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ✨ Key Capabilities
+        What it does
       
     </span>
   </a>
@@ -463,10 +463,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quick-installation" class="md-nav__link">
+  <a href="#what-a-result-means" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🛠️ Quick Installation
+        What a result means
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
       
     </span>
   </a>
@@ -731,10 +742,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#key-capabilities" class="md-nav__link">
+  <a href="#what-it-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ✨ Key Capabilities
+        What it does
       
     </span>
   </a>
@@ -742,10 +753,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quick-installation" class="md-nav__link">
+  <a href="#what-a-result-means" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🛠️ Quick Installation
+        What a result means
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
       
     </span>
   </a>
@@ -773,64 +795,21 @@
 
 
 <h1 id="webgenai">WebGenAI<a class="headerlink" href="#webgenai" title="Permanent link">&para;</a></h1>
-<div class="hero">
-  <div class="container">
-    <h1 class="display-1 text-center">WebGenAI</h1>
-    <p class="lead text-center mt-3">Generates optimized, high-performance web components using the power of neural networks.</p>
-    <div class="d-flex justify-content-center mt-4">
-      <a href="getting_started.md" class="btn btn-primary btn-lg me-3">🚀 Get Started</a>
-      <a href="#features" class="btn btn-outline-secondary btn-lg">Explore Features</a>
-    </div>
-  </div>
-</div>
-
-<hr />
-<h2 id="key-capabilities">✨ Key Capabilities<a class="headerlink" href="#key-capabilities" title="Permanent link">&para;</a></h2>
-<p>WebGenAI leverages cutting-edge AI to transform design concepts into production-ready, optimized web components.</p>
-<div class="row mt-5" id="features">
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center p-4">
-        <i class="bi bi-cpu fs-1 text-primary mb-3"></i>
-        <h5 class="card-title">Neural Optimization</h5>
-        <p class="card-text">Our models analyze design intent and generate code optimized for speed, bundle size, and rendering efficiency.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center p-4">
-        <i class="bi bi-code-slash fs-1 text-success mb-3"></i>
-        <h5 class="card-title">Component Generation</h5>
-        <p class="card-text">Instantly generate complex, reusable components (buttons, forms, layouts) from simple prompts or sketches.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-      <div class="card-body text-center p-4">
-        <i class="bi bi-lightning-charge fs-1 text-warning mb-3"></i>
-        <h5 class="card-title">Performance First</h5>
-        <p class="card-text">Components are inherently designed for modern web standards, ensuring lightning-fast load times and smooth UX.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<hr />
-<h2 id="quick-installation">🛠️ Quick Installation<a class="headerlink" href="#quick-installation" title="Permanent link">&para;</a></h2>
-<p>Getting started with WebGenAI is as simple as a single command.</p>
-<div class="alert alert-info mt-4" role="alert">
-  <h4 class="alert-heading">Installation</h4>
-  <p>Install the core library using npm:</p>
-  <div class="text-center">
-    <code class="p-2 bg-light rounded d-inline-block">npm install @webgenai/core</code>
-  </div>
-</div>
-
-<div class="text-center mt-4">
-  <a href="getting_started.md" class="btn btn-primary btn-lg">Start Building Now &rarr;</a>
-</div>
+<p>WebGenAI trains a small convolutional network to label 128 x 128 pixel patches of a page mockup as header, nav, card or footer, and rebuilds the page's layout regions from those labels.</p>
+<p><strong>Status.</strong> An experimental implementation, run from a source checkout. It does not generate web components or HTML. Its output is a dictionary of four rectangles. It is trained only on synthetic images whose labels come from a brightness heuristic, and no trained model or result file is in the repository.</p>
+<p><img alt="A synthetic mockup is labelled by a brightness heuristic, cut into twelve 128 pixel patches, and a small classifier is trained to name each patch. The training label and the classifier output are the same grid for every generated image." src="assets/figures/patches-light.svg#only-light" />
+<img alt="A synthetic mockup is labelled by a brightness heuristic, cut into twelve 128 pixel patches, and a small classifier is trained to name each patch. The training label and the classifier output are the same grid for every generated image." src="assets/figures/patches-dark.svg#only-dark" /></p>
+<h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>DatasetGenerator</code> draws a 400 x 300 synthetic mockup with a header band, a sidebar band, a footer band and a content area, and labels it with the layout detector copied from <a href="https://github.com/Automate-Capture/design2web">design2web</a>.</li>
+<li><code>ModelTrainer</code> cuts each image into 128 x 128 patches (12 per image), gives each patch the class of the region that covers most of it, and trains <code>ComponentClassifier</code> with Adam and cross-entropy.</li>
+<li><code>ComponentClassifierInference.predict_image_layout</code> classifies every patch of a new image and returns, for each class, the bounding box of its patches. Every box edge falls on a multiple of 128 pixels.</li>
+</ol>
+<h2 id="what-a-result-means">What a result means<a class="headerlink" href="#what-a-result-means" title="Permanent link">&para;</a></h2>
+<p>The generator makes the same layout every time, so all 50 images from <code>DatasetGenerator(seed=42)</code> give the same 12 labels. The <code>header</code> class never occurs. A classifier that learns this fixed grid scores close to 100% on its validation split whatever it has learned about layouts. In one CPU run (50 images, 10 epochs) validation accuracy reached 1.0 at epoch 6. No real mockup was tested, and no result file is recorded in the repository.</p>
+<p>The benchmark module compares the model with the heuristic that produced its labels. Its "ANE" latency is an estimate that assumes a 3.5x speed-up on the measured CPU time, not a measurement on the Apple Neural Engine.</p>
+<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<p>The repository is not on PyPI. See <a href="getting-started/installation/">Installation</a> and the <a href="getting-started/quick-start/">Quick Start</a>.</p>
 
 
 

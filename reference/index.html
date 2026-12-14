@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generates optimized web components using neural networks.">
+        <meta name="description" content="Trains a small convolutional network to label patches of a mockup as header, nav, card or footer.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#webgenai-api-reference" class="md-skip">
+        <a href="#api-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -623,10 +623,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ane_design_model__init__py" class="md-nav__link">
+  <a href="#region-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ane_design_model/__init__.py
+        Region format
       
     </span>
   </a>
@@ -634,211 +634,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ane_design_modelbenchmarkpy" class="md-nav__link">
+  <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ane_design_model/benchmark.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/benchmark.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#evaluate_modelmodel-dataset-metrics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        evaluate_model(model, dataset, metrics)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modeldataset_generatorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/dataset_generator.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/dataset_generator.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#generate_synthetic_dataconfig-dict-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        generate_synthetic_data(config: dict) -&gt; Dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#load_datasetpath-str-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        load_dataset(path: str) -&gt; Dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modelinferencepy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/inference.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/inference.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#inferenceengine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        InferenceEngine
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modelml_layout_detectorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/ml_layout_detector.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/ml_layout_detector.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#layoutdetector" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LayoutDetector
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modelmodelpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/model.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/model.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Model
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modelmodel_trainerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/model_trainer.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/model_trainer.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#modeltrainer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ModelTrainer
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tests__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/__init__.py
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#testsintegration_test_model_trainerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/integration_test_model_trainer.py
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#testsunit_test_model_trainerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/unit_test_model_trainer.py
+        Notes
       
     </span>
   </a>
@@ -934,10 +733,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ane_design_model__init__py" class="md-nav__link">
+  <a href="#region-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ane_design_model/__init__.py
+        Region format
       
     </span>
   </a>
@@ -945,211 +744,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ane_design_modelbenchmarkpy" class="md-nav__link">
+  <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ane_design_model/benchmark.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/benchmark.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#evaluate_modelmodel-dataset-metrics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        evaluate_model(model, dataset, metrics)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modeldataset_generatorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/dataset_generator.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/dataset_generator.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#generate_synthetic_dataconfig-dict-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        generate_synthetic_data(config: dict) -&gt; Dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#load_datasetpath-str-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        load_dataset(path: str) -&gt; Dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modelinferencepy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/inference.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/inference.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#inferenceengine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        InferenceEngine
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modelml_layout_detectorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/ml_layout_detector.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/ml_layout_detector.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#layoutdetector" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LayoutDetector
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modelmodelpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/model.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/model.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Model
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ane_design_modelmodel_trainerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ane_design_model/model_trainer.py
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="ane_design_model/model_trainer.py">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#modeltrainer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ModelTrainer
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tests__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/__init__.py
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#testsintegration_test_model_trainerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/integration_test_model_trainer.py
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#testsunit_test_model_trainerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/unit_test_model_trainer.py
+        Notes
       
     </span>
   </a>
@@ -1176,171 +774,58 @@
   
 
 
-<h1 id="webgenai-api-reference">WebGenAI API Reference<a class="headerlink" href="#webgenai-api-reference" title="Permanent link">&para;</a></h1>
-<p>This document provides a reference for the modules within the <code>ane_design_model</code> package.</p>
-<hr />
-<h2 id="ane_design_model__init__py"><code>ane_design_model/__init__.py</code><a class="headerlink" href="#ane_design_model__init__py" title="Permanent link">&para;</a></h2>
-<p>This module typically serves as the package entry point, often exposing core components for easy access.</p>
-<p><strong>Key Exports:</strong>
-*   (No specific classes/functions listed, usually imports core components from other modules.)</p>
-<p><strong>Example Usage:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Assuming core components are re-exported here</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ane_design_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelTrainer</span><span class="p">,</span> <span class="n">InferenceEngine</span>
-</code></pre></div></p>
-<hr />
-<h2 id="ane_design_modelbenchmarkpy"><code>ane_design_model/benchmark.py</code><a class="headerlink" href="#ane_design_modelbenchmarkpy" title="Permanent link">&para;</a></h2>
-<p>Contains utilities and functions for evaluating the performance of the design models.</p>
-<p><strong>Key Functions:</strong></p>
-<h3 id="evaluate_modelmodel-dataset-metrics"><code>evaluate_model(model, dataset, metrics)</code><a class="headerlink" href="#evaluate_modelmodel-dataset-metrics" title="Permanent link">&para;</a></h3>
+<h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>The Python package is <code>ane_design_model</code>. Run Python from the checkout (see <a href="../getting-started/installation/">Installation</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ane_design_model.model.ComponentClassifier</code></td>
+<td><code>nn.Module</code>. Input <code>(batch, 3, 128, 128)</code> float32 in [0, 1]; output <code>(batch, 4)</code> logits for header, nav, card, footer</td>
+</tr>
+<tr>
+<td><code>ane_design_model.model.create_model()</code></td>
+<td>Returns a new <code>ComponentClassifier</code></td>
+</tr>
+<tr>
+<td><code>ane_design_model.dataset_generator.DatasetGenerator(seed=42)</code></td>
+<td><code>generate_synthetic_image(index)</code> returns a <code>(300, 400, 3)</code> uint8 array; <code>generate_dataset(count, output_dir)</code> writes <code>images/img_NNN.png</code> and <code>labels.json</code> and returns the labels</td>
+</tr>
+<tr>
+<td><code>ane_design_model.model_trainer.ModelTrainer(batch_size=16, epochs=10, learning_rate=0.001, device=None)</code></td>
+<td><code>train(dataset_dir, output_path, verbose=True)</code> saves the weights and returns <code>train_loss</code>, <code>val_accuracy</code>, <code>epochs_trained</code></td>
+</tr>
+<tr>
+<td><code>ane_design_model.inference.ComponentClassifierInference(model_path, device=None)</code></td>
+<td><code>predict_patch_class(patch)</code> returns a class id for a <code>(128, 128, 3)</code> uint8 patch; <code>predict_batch(patches)</code> takes a <code>(batch, 3, 128, 128)</code> float tensor; <code>predict_image_layout(image)</code> takes a <code>(H, W, 3)</code> uint8 image and returns a region dictionary</td>
+</tr>
+<tr>
+<td><code>ane_design_model.ml_layout_detector.ml_detect_layout_regions(image, model_path="./model.pt")</code></td>
+<td>Same signature and result as design2web's <code>detect_layout_regions</code>, using the model</td>
+</tr>
+<tr>
+<td><code>ane_design_model.benchmark</code></td>
+<td><code>benchmark_accuracy(dataset_dir, model_path)</code>, <code>benchmark_latency(dataset_dir, model_path, num_samples=10)</code>; CLI flags <code>--model</code>, <code>--dataset</code>, <code>--output</code></td>
+</tr>
+<tr>
+<td><code>ane_design_model.COMPONENT_CLASSES</code>, <code>get_component_class(name)</code>, <code>get_region_name(id)</code></td>
+<td><code>{"header": 0, "nav": 1, "card": 2, "footer": 3}</code> and lookups (<code>"sidebar"</code> and <code>"content"</code> are accepted as names)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="region-format">Region format<a class="headerlink" href="#region-format" title="Permanent link">&para;</a></h2>
+<p><code>predict_image_layout</code> and <code>ml_detect_layout_regions</code> return a dictionary with the keys <code>header</code>, <code>sidebar</code>, <code>content</code> and <code>footer</code>. Each value is <code>None</code> or <code>{"x": int, "y": int, "width": int, "height": int}</code>. Edges are multiples of 128 pixels because the model labels whole patches.</p>
+<h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Signature:</strong> <code>evaluate_model(model: Model, dataset: Dataset, metrics: list[str]) -&gt; dict</code></li>
-<li><strong>Description:</strong> Runs a comprehensive evaluation of a trained model against a given dataset using specified performance metrics.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.dataset_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_test_set</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">trained_model</span> <span class="o">=</span> <span class="n">load_trained_model</span><span class="p">()</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">test_data</span> <span class="o">=</span> <span class="n">generate_test_set</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">results</span> <span class="o">=</span> <span class="n">evaluate_model</span><span class="p">(</span><span class="n">trained_model</span><span class="p">,</span> <span class="n">test_data</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;f1_score&#39;</span><span class="p">])</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
-</code></pre></div></li>
+<li>There is no <code>InferenceEngine</code>, <code>LayoutDetector</code>, <code>Model</code>, <code>evaluate_model</code>, <code>generate_synthetic_data</code> or <code>load_dataset</code> in the package.</li>
+<li>The model is trained on synthetic images only. See the <a href="../">home page</a> for what its accuracy figure does and does not show.</li>
+<li>The benchmark's "ANE" latency is the measured CPU time divided by an assumed 3.5, not a measurement on the Neural Engine.</li>
 </ul>
-<hr />
-<h2 id="ane_design_modeldataset_generatorpy"><code>ane_design_model/dataset_generator.py</code><a class="headerlink" href="#ane_design_modeldataset_generatorpy" title="Permanent link">&para;</a></h2>
-<p>Provides tools for creating synthetic or loading real-world datasets for training and testing.</p>
-<p><strong>Key Functions:</strong></p>
-<h3 id="generate_synthetic_dataconfig-dict-dataset"><code>generate_synthetic_data(config: dict) -&gt; Dataset</code><a class="headerlink" href="#generate_synthetic_dataconfig-dict-dataset" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Signature:</strong> <code>generate_synthetic_data(config: dict) -&gt; Dataset</code></li>
-<li><strong>Description:</strong> Creates a synthetic dataset based on a provided configuration dictionary (e.g., number of samples, complexity level).</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.dataset_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_synthetic_data</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;num_samples&quot;</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span> <span class="s2">&quot;complexity&quot;</span><span class="p">:</span> <span class="s2">&quot;medium&quot;</span><span class="p">}</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">synthetic_ds</span> <span class="o">=</span> <span class="n">generate_synthetic_data</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Generated dataset size: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">synthetic_ds</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-<h3 id="load_datasetpath-str-dataset"><code>load_dataset(path: str) -&gt; Dataset</code><a class="headerlink" href="#load_datasetpath-str-dataset" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Signature:</strong> <code>load_dataset(path: str) -&gt; Dataset</code></li>
-<li><strong>Description:</strong> Loads a dataset from a specified file path (e.g., CSV, JSON).</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.dataset_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">real_ds</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">&quot;./data/real_designs.csv&quot;</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-<hr />
-<h2 id="ane_design_modelinferencepy"><code>ane_design_model/inference.py</code><a class="headerlink" href="#ane_design_modelinferencepy" title="Permanent link">&para;</a></h2>
-<p>Handles the process of using a trained model to make predictions on new, unseen data.</p>
-<p><strong>Key Class:</strong></p>
-<h3 id="inferenceengine"><code>InferenceEngine</code><a class="headerlink" href="#inferenceengine" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Signature:</strong> <code>InferenceEngine(model: Model)</code></li>
-<li><strong>Description:</strong> Manages the loading and execution of a trained model for real-time or batch inference.</li>
-<li><strong>Methods:</strong><ul>
-<li><code>predict(input_data: np.ndarray) -&gt; np.ndarray</code>: Generates predictions for the given input data.</li>
-<li><code>predict_batch(input_data_list: list[np.ndarray]) -&gt; list[np.ndarray]</code>: Processes a list of input data in a batch manner.</li>
-</ul>
-</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">InferenceEngine</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">trained_model</span> <span class="o">=</span> <span class="n">load_trained_model</span><span class="p">()</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">engine</span> <span class="o">=</span> <span class="n">InferenceEngine</span><span class="p">(</span><span class="n">trained_model</span><span class="p">)</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">new_input</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">predictions</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new_input</span><span class="p">)</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Prediction result: </span><span class="si">{</span><span class="n">predictions</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-<hr />
-<h2 id="ane_design_modelml_layout_detectorpy"><code>ane_design_model/ml_layout_detector.py</code><a class="headerlink" href="#ane_design_modelml_layout_detectorpy" title="Permanent link">&para;</a></h2>
-<p>Contains specialized algorithms for detecting and analyzing the layout structure within design inputs.</p>
-<p><strong>Key Class:</strong></p>
-<h3 id="layoutdetector"><code>LayoutDetector</code><a class="headerlink" href="#layoutdetector" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Signature:</strong> <code>LayoutDetector(config: dict)</code></li>
-<li><strong>Description:</strong> A utility class responsible for parsing raw design inputs (e.g., images or structured data) to identify key layout components.</li>
-<li><strong>Methods:</strong><ul>
-<li><code>detect_components(design_input: Any) -&gt; dict</code>: Returns a dictionary mapping detected components (e.g., 'component_A', 'boundary') to their bounding boxes or features.</li>
-<li><code>normalize_layout(layout_data: dict) -&gt; dict</code>: Standardizes the detected layout data into a format consumable by the main model.</li>
-</ul>
-</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.ml_layout_detector</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutDetector</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">detector</span> <span class="o">=</span> <span class="n">LayoutDetector</span><span class="p">({</span><span class="s2">&quot;threshold&quot;</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">})</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">raw_design</span> <span class="o">=</span> <span class="n">load_image</span><span class="p">(</span><span class="s2">&quot;design_001.png&quot;</span><span class="p">)</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">detected</span> <span class="o">=</span> <span class="n">detector</span><span class="o">.</span><span class="n">detect_components</span><span class="p">(</span><span class="n">raw_design</span><span class="p">)</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">normalized</span> <span class="o">=</span> <span class="n">detector</span><span class="o">.</span><span class="n">normalize_layout</span><span class="p">(</span><span class="n">detected</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-<hr />
-<h2 id="ane_design_modelmodelpy"><code>ane_design_model/model.py</code><a class="headerlink" href="#ane_design_modelmodelpy" title="Permanent link">&para;</a></h2>
-<p>Defines the core structure and interface for the machine learning model itself.</p>
-<p><strong>Key Class:</strong></p>
-<h3 id="model"><code>Model</code><a class="headerlink" href="#model" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Signature:</strong> <code>Model(architecture: str, hyperparameters: dict)</code></li>
-<li><strong>Description:</strong> The abstract or concrete representation of the AI model. It holds the model weights and defines the forward pass logic.</li>
-<li><strong>Methods:</strong><ul>
-<li><code>load_weights(path: str)</code>: Loads pre-trained weights from a file.</li>
-<li><code>save_weights(path: str)</code>: Saves the current state of the model weights.</li>
-<li><code>forward(input_tensor: torch.Tensor) -&gt; torch.Tensor</code>: Executes the forward pass of the model.</li>
-</ul>
-</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Initialize a specific architecture (e.g., &#39;Transformer&#39;)</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">design_model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">architecture</span><span class="o">=</span><span class="s2">&quot;Transformer&quot;</span><span class="p">,</span> <span class="n">hyperparameters</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;dim&quot;</span><span class="p">:</span> <span class="mi">256</span><span class="p">})</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">design_model</span><span class="o">.</span><span class="n">load_weights</span><span class="p">(</span><span class="s2">&quot;./weights/best_model.pth&quot;</span><span class="p">)</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># Assuming input_tensor is a PyTorch tensor</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">output</span> <span class="o">=</span> <span class="n">design_model</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-<hr />
-<h2 id="ane_design_modelmodel_trainerpy"><code>ane_design_model/model_trainer.py</code><a class="headerlink" href="#ane_design_modelmodel_trainerpy" title="Permanent link">&para;</a></h2>
-<p>Manages the entire training lifecycle, including optimization, loss calculation, and checkpointing.</p>
-<p><strong>Key Class:</strong></p>
-<h3 id="modeltrainer"><code>ModelTrainer</code><a class="headerlink" href="#modeltrainer" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Signature:</strong> <code>ModelTrainer(model: Model, dataset: Dataset, optimizer_config: dict)</code></li>
-<li><strong>Description:</strong> Orchestrates the training loop. It handles data loading, gradient computation, and weight updates.</li>
-<li><strong>Methods:</strong><ul>
-<li><code>train(epochs: int, batch_size: int) -&gt; TrainingHistory</code>: Executes the training process for a specified number of epochs. Returns a history object.</li>
-<li><code>save_checkpoint(epoch: int, path: str)</code>: Saves the model state at a specific epoch.</li>
-</ul>
-</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.dataset_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.model_trainer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelTrainer</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">architecture</span><span class="o">=</span><span class="s2">&quot;CNN&quot;</span><span class="p">,</span> <span class="n">hyperparameters</span><span class="o">=</span><span class="p">{})</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">train_data</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">&quot;./data/training_set.csv&quot;</span><span class="p">)</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">trainer</span> <span class="o">=</span> <span class="n">ModelTrainer</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">train_data</span><span class="p">,</span> <span class="n">optimizer_config</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;lr&quot;</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">})</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">history</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">trainer</span><span class="o">.</span><span class="n">save_checkpoint</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;./checkpoints/final_run.pth&quot;</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-<hr />
-<h2 id="tests__init__py"><code>tests/__init__.py</code><a class="headerlink" href="#tests__init__py" title="Permanent link">&para;</a></h2>
-<p>(Testing module - No public API exposed for general use.)</p>
-<hr />
-<h2 id="testsintegration_test_model_trainerpy"><code>tests/integration_test_model_trainer.py</code><a class="headerlink" href="#testsintegration_test_model_trainerpy" title="Permanent link">&para;</a></h2>
-<p>(Testing module - No public API exposed for general use.)</p>
-<hr />
-<h2 id="testsunit_test_model_trainerpy"><code>tests/unit_test_model_trainer.py</code><a class="headerlink" href="#testsunit_test_model_trainerpy" title="Permanent link">&para;</a></h2>
-<p>(Testing module - No public API exposed for general use.)</p>
-<hr />
 
 
 
